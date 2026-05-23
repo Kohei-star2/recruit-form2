@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見学・相談申込｜Connect Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: #f7f6f4;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header .brand {
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  letter-spacing: .12em;
+  opacity: .7;
+}
+header .site-name {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.hero {
+  background: #4a4a48;
+  color: #fff;
+  padding: 48px 24px 52px;
+  text-align: center;
+}
+.hero .eyebrow {
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  letter-spacing: .2em;
+  opacity: .5;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  letter-spacing: .04em;
+}
+.hero p {
+  font-size: 14px;
+  line-height: 1.9;
+  opacity: .75;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.form-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+  flex: 1;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 36px;
+  box-shadow: 0 2px 16px rgba(0,0,0,.06);
+}
+
+.form-group {
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  letter-spacing: .02em;
+}
+label .required {
+  display: inline-block;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: .04em;
+}
+label .optional {
+  display: inline-block;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #1a1a1a;
+  background: #fff;
+  transition: border-color .2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+input::placeholder, textarea::placeholder {
+  color: #bbb;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.8;
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.date-label {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #999;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 32px 0;
+}
+
+.submit-wrap {
+  text-align: center;
+}
+
+button[type="submit"] {
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 48px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+  width: 100%;
+  max-width: 320px;
+}
+button[type="submit"]:hover { background: #333; }
+button[type="submit"]:active { transform: scale(.98); }
+
+.submit-note {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.thanks {
+  display: none;
+  text-align: center;
+  padding: 60px 20px;
+}
+.thanks .check {
+  width: 56px;
+  height: 56px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: #fff;
+  font-size: 24px;
+}
+.thanks h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  letter-spacing: .04em;
+}
+.thanks p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.9;
+}
+
+footer {
+  background: #1a1a1a;
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  opacity: .8;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 480px) {
+  .form-card { padding: 28px 20px; }
+  .date-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">RECRUIT</div>
+    <div class="site-name">CONNECT PLACE</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">VISIT & CONSULTATION</div>
+  <h1>見学・相談申込</h1>
+  <p>「話を聞いてみたい」「雰囲気を見てみたい」、<br>そんな気持ちからで大丈夫です。<br>応募前のご相談も歓迎しています。</p>
+</div>
+
+<div class="form-wrap">
+  <div class="form-card">
+
+    <form id="recruitForm">
+
+      <div class="form-group">
+        <label>お名前<span class="required">必須</span></label>
+        <input type="text" name="name" placeholder="山田 花子" required>
+      </div>
+
+      <div class="form-group">
+        <label>メールアドレス<span class="required">必須</span></label>
+        <input type="email" name="email" placeholder="example@email.com" required>
+        <p class="hint">確認のご連絡をお送りします。</p>
+      </div>
+
+      <div class="form-group">
+        <label>ご希望の内容<span class="required">必須</span></label>
+        <select name="purpose" required>
+          <option value="" disabled selected>選択してください</option>
+          <option value="visit">施設見学</option>
+          <option value="casual">カジュアル面談（オンライン可）</option>
+          <option value="both">見学＋面談どちらでも</option>
+          <option value="question">まず質問だけしたい</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>ご希望日程<span class="required">必須</span></label>
+        <div class="date-grid">
+          <div>
+            <p class="date-label">第1希望</p>
+            <input type="date" name="date1" required>
+          </div>
+          <div>
+            <p class="date-label">第2希望</p>
+            <input type="date" name="date2">
+          </div>
+        </div>
+        <p class="hint">平日9:00〜20:00を目安にご選択ください。<br>調整が必要な場合はご連絡します。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-group">
+        <label>気になっていること・ご質問<span class="optional">任意</span></label>
+        <textarea name="message" placeholder="例）子育て中でも働けますか？ / ブランクがあるのですが大丈夫でしょうか？ / 夜勤なしで働けますか？"></textarea>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit">送信する</button>
+        <p class="submit-note">
+          送信後、2営業日以内にご連絡いたします。<br>
+          お急ぎの方はInstagramのDMもご利用ください。
+        </p>
+      </div>
+
+    </form>
+
+    <div class="thanks" id="thanks">
+      <div class="check">✓</div>
+      <h2>送信が完了しました</h2>
+      <p>
+        お申込みありがとうございます。<br>
+        2営業日以内にメールにてご連絡いたします。<br><br>
+        ご不明な点はInstagramのDMからも<br>
+        お気軽にご連絡ください。
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  Connect Place｜採用お問い合わせフォーム
+</footer>
+
+<script>
+document.getElementById('recruitForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const btn = this.querySelector('button[type="submit"]');
+  btn.textContent = '送信中...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/xgorbojl', {
+      method: 'POST',
+      body: new FormData(this),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      this.style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+    } else {
+      btn.textContent = '送信する';
+      btn.disabled = false;
+      alert('送信に失敗しました。時間をおいて再度お試しください。');
+    }
+  } catch (err) {
+    btn.textContent = '送信する';
+    btn.disabled = false;
+    alert('通信エラーが発生しました。時間をおいて再度お試しください。');
+  }
+});
+</script>
+
+</body>
+</html>
